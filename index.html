@@ -37,17 +37,58 @@ summary{cursor:pointer;font-weight:700;padding:16px 0}details{border-bottom:1px 
 footer{padding:32px 0;font-size:15px}footer .row{gap:14px}footer p{margin:8px 0}
 @media(max-width:1040px){nav{width:100%;justify-content:space-between;gap:10px}header .row{gap:12px}.grid{gap:12px}article{padding:18px}}
 @media(max-width:780px){.grid,.split{grid-template-columns:1fr;gap:20px}.hero svg{opacity:.19;width:95%;right:-45%}.hero p{max-width:100%;font-size:18px}section{padding:38px 0}article small{margin-bottom:12px}.actions{gap:16px}nav{display:grid;grid-template-columns:repeat(3,1fr);font-size:15px;text-align:center;gap:2px}nav a{padding:10px 0}nav .btn{padding:10px 4px}header{padding:12px 0 7px}.brand img{height:46px;width:44px}.brand b{font-size:21px}.brand{font-size:14px}#events .row{gap:10px}h1{font-size:clamp(36px,9.5vw,62px)}}
+
+:root{--ink:#092f32;--acid:#daff77;--paper:#eff5f2}
+body{background:#fafbf7}header{background:#fff}nav{gap:20px}
+.hero{background:#082e33;isolation:isolate}
+.hero .sky{width:72%;height:100%;inset:0 0 0 auto;transform:none;opacity:1;z-index:-2}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#072e33 28%,#072e33eb 39%,#072e3370 57%,transparent 73%);z-index:-1}
+.hero .wrap{padding:clamp(54px,6.8vw,100px) 0 clamp(85px,9vw,128px)}
+.hero p{max-width:min(46ch,51%);color:#f1faf6}
+h1{font-size:clamp(42px,5.4vw,82px)}
+#events{width:min(1120px,90%);margin:-46px auto 0;position:relative;padding:25px 0;background:white;border-radius:16px;box-shadow:0 8px 36px #032a2614;border-left:7px solid #aad844}
+#events .wrap{width:94%}#events small{color:#216352}#events p{font-size:16px}#events a,.docs a:hover{color:#08634f}
+#events+script+section{margin-top:-80px;padding-top:140px}
+article,.fees,#who-we-are,.docs a{border:1px solid #dbe5df;border-radius:16px;background:white;box-shadow:0 6px 22px #12373108}
+article small{border-bottom:2px solid #c5e7c9;padding-bottom:16px}
+article a{color:#006349}
+#welfare{background:radial-gradient(circle at 9% 120%,transparent 23%,#ffffff16 23.1%,transparent 23.4%),linear-gradient(110deg,#103f42,#075546)}
+#constitutions{background:#e3f1e9}#who-we-are{padding:26px}#who-we-are .row:last-child{border:0}
+.docs a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px;text-decoration:none;font-size:20px}
+.docs a+a{margin-top:14px}.docs a:hover{border-color:#08634f}.docs em{display:block;font:normal 15px/1.5 'Segoe UI',Arial,sans-serif;color:#425d58;margin-top:4px}
+@media(max-width:1040px){nav{gap:8px}#events .row{justify-content:flex-start;gap:10px 24px}}
+@media(max-width:780px){nav{grid-template-columns:repeat(4,1fr);gap:3px;font-size:14px}nav a.btn{grid-column:span 2}nav a{display:grid;place-items:center}.hero .sky{height:300px;width:100%;top:auto;bottom:0}.hero:before{background:linear-gradient(0deg,transparent 140px,#082e33 295px)}.hero .wrap{padding:36px 0 235px}.hero p{max-width:100%;font-size:17px;margin:16px 0 21px}h1{font-size:clamp(34px,9.5vw,59px)}#events{padding:18px 12px}#events h2{font-size:22px}#events+script+section{margin-top:-100px;padding-top:140px}#who-we-are{padding:18px}.actions{font-size:15px;gap:12px}.btn{font-size:15px;padding:12px 15px}}
+@media(max-width:410px){nav{grid-template-columns:repeat(3,1fr)}nav a.btn{grid-column:1/-1}.hero .sky{width:124%}.hero .wrap{padding-bottom:221px}}
 </style></head>
 <body id="home"><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap row"><a class="brand" href="#home"><img src="grimsby-ra-logo.png" alt=""><span><b>Grimsby</b>Referees Association</span></a>
-<nav aria-label="Main"><a href="#events">Events</a><a href="#referees-course">Courses</a><a href="#mentoring">Mentoring</a><a href="#welfare">Welfare</a><a href="#contact">Contact</a><a class="btn" href="#membership">Join the RA</a></nav></div></header>
+<nav aria-label="Main"><a href="#events">Events</a><a href="#referees-course">Courses</a><a href="#mentoring">Mentoring</a><a href="#welfare">Welfare</a><a href="#constitutions">Documents</a><a href="#contact">Contact</a><a class="btn" href="#membership">Join the RA</a></nav></div></header>
 <main id="main">
 <div class="dark hero">
-<svg viewBox="0 0 600 510" aria-hidden="true" fill="none">
-<g stroke="#b2fbd6" opacity=".28" stroke-width="2"><path d="M20 45h650v420H20zM340 45v420M20 130h112v250H20M20 200h43v110H20"/><circle cx="340" cy="255" r="69"/><path d="M132 201a70 70 0 0 1 0 108M20 60a15 15 0 0 0 15-15M20 450a15 15 0 0 1 15 15"/></g>
-<g transform="translate(140 114) rotate(30 120 128)"><rect x="126" y="-4" width="132" height="190" rx="11" fill="#001e1a" opacity=".5"/><rect x="119" y="-12" width="132" height="190" rx="11" fill="#ff5947"/></g>
-<g transform="translate(125 100) rotate(-6 100 100)"><rect x="20" y="18" width="147" height="210" rx="12" fill="#002e26" opacity=".6"/><rect x="12" y="10" width="147" height="210" rx="12" fill="#ffdb37"/><path d="M26 25h118" stroke="#fff6ad" stroke-width="3"/></g>
-<g transform="translate(256 266) rotate(15)" stroke="#042f29" stroke-width="6"><circle cx="-12" cy="62" r="21" stroke="white"/><path d="M53 0H193v42l-72 13A61 61 0 1 1 53 0Z" fill="white"/><circle cx="60" cy="60" r="40" fill="#0a584c"/><circle cx="60" cy="60" r="30" stroke="#8cd7bf" stroke-width="2"/><path d="M95 0v20h24V0" fill="#042f29"/></g></svg>
+<svg class="sky" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#165667"/><stop offset=".36" stop-color="#66ada1"/><stop offset=".62" stop-color="#ffca82"/><stop offset=".8" stop-color="#f38b56"/></linearGradient>
+<linearGradient id="turf" x2="0" y2="1"><stop stop-color="#298763"/><stop offset="1" stop-color="#053e36"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fff9c1" stop-opacity=".75"/><stop offset="1" stop-color="#ffe7a1" stop-opacity="0"/></radialGradient>
+<pattern id="lights" width="12" height="11" patternUnits="userSpaceOnUse"><rect width="10" height="9" fill="#fffddc" rx="2"/></pattern>
+<pattern id="roof" width="36" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V12L18 2l18 10v20" fill="#17454a"/><path d="M7 19h5v7H7m10-7h5v7h-5" fill="#ffcd84"/></pattern>
+<g id="lamp"><path d="M-6 320L-2 0H2L6 320" fill="#092e33"/><path d="M-4 61L-36 0H36L4 61M-27 17H27" stroke="#092e33" stroke-width="3" fill="none"/><rect x="-52" y="-37" width="104" height="41" fill="#0a363b"/><rect x="-48" y="-33" width="96" height="33" fill="url(#lights)"/><circle cy="-18" r="95" fill="url(#glow)"/></g>
+</defs>
+<path fill="url(#sunset)" d="M0 0H1000V600H0z"/><circle cx="650" cy="344" r="209" fill="url(#glow)"/><circle cx="650" cy="344" r="82" fill="#fff2b4"/>
+<path fill="#fff4ce" opacity=".24" d="M315 238l192-14 42 6 116 6zM530 174l83-8 143 7zM744 277l106-10 150 5v5zM391 316l191-8 150 9z"/>
+<path fill="none" stroke="#163e42" stroke-width="3" d="M578 188q12-5 21 4 9-12 22-10m29 32q7-6 15-1 5-8 14-9m-153-52q8-5 15 1 7-8 16-7"/>
+<path fill="#316064" d="M0 412l350-35 70 15 96-29 56 19 80-6 75-12 87 12 97-16 89 22v65H0z"/>
+<path fill="#163e42" d="M728 405l3-153-6-7v-9h6v-35h4v-9h4v-10h4v-13h2v13h4v10h4v9h4v35h6v9l-6 7 3 153zM523 397v-77h-9l34-26 32 26h-10v77z"/>
+<path stroke="#ffce88" stroke-width="4" d="M739 214v16m10-16v16m-5 39v14m0 26v13"/>
+<path fill="url(#roof)" d="M0 384h1000v54H0z"/>
+<use href="#lamp" transform="translate(889 135)"/><use href="#lamp" transform="translate(443 288) scale(.45)"/>
+<path fill="#0d3438" d="M0 434l400-26 149 14 200-9 251-66v115H0z"/>
+<path d="M720 420l280-62m-250 66 250-47m-200 51 200-32" stroke="#55918a" stroke-width="4"/>
+<path fill="url(#turf)" d="M0 441h1000v159H0z"/>
+<path fill="#092d2b" opacity=".22" d="M450 441h60l-89 159H220zm120 0h60l96 159H533zm120 0h60l250 120v39H869zm120 0h60l130 32v32z"/>
+<g fill="none" stroke="#d6ead8" stroke-width="3" opacity=".82"><path d="M100 450h790L452 600M909 600L689 450M594 450l-35 24h257"/><path d="M580 449v-50h113v50m-113-50-20 9v40h20m113-49-19 10H560"/></g>
+<path stroke="#fff" stroke-width="5" d="M867 501V329"/><path fill="#ffcb42" d="M864 327q-37-15-76 8 33 0 76 33z"/><path fill="#ec6344" d="M864 327q-37-15-76 8l76 12z"/>
+</svg>
 <div class="wrap"><small>Grimsby &amp; Cleethorpes</small>
 <h1>Grimsby Referees<br><span>Association</span></h1>
 <p>Got your first game coming up? Still thinking about a decision from Sunday? Talk it through with local referees who’ve been there.</p>
@@ -79,16 +120,19 @@ document.querySelector('#meeting').innerHTML='<h2>Next date to be announced</h2>
 <details><summary>Who can help with course bookings?</summary><p>Email <a href="mailto:dec.ford@lincolnshirefa.com">Declan Ford at Lincolnshire FA</a> about dates and availability. Check the online learning and safeguarding requirements before booking.</p></details>
 <details><summary>What happens at a meeting?</summary><p>We discuss decisions from local games, look at match clips and hear from guest speakers. If it’s your first visit, <a href="mailto:secretary@grimsbyra.co.uk">ask Chris Good</a> what’s planned.</p></details>
 </div></div></section>
+<section id="constitutions"><div class="wrap split"><div><small>Association documents</small><h2>Constitutions</h2><p>Read the rules for our local association and the National RA, including membership, meetings and voting.</p></div>
+<div class="docs"><a href="grimsby-ra-constitution-2025.pdf"><span>Grimsby RA Constitution<em>Agreed at the 2025 AGM · PDF · 7 pages</em></span>↗</a>
+<a href="national-ra-constitution-2021.pdf"><span>National RA Constitution<em>Revised June 2021 · PDF · 21 pages</em></span>↗</a></div></div></section>
 <section class="pale" id="contact"><div class="wrap split"><div><small>Contact Grimsby RA</small><h2>Who to speak to</h2><p>Unsure who to ask? Email <a href="mailto:hello@grimsbyra.co.uk">hello@grimsbyra.co.uk</a> and we’ll point you in the right direction.</p>
 <div id="our-members"><h3>Member news</h3><p>First game, promotion or cup final appointment? <a href="mailto:hello@grimsbyra.co.uk?subject=Member%20news">Share your news</a> and let us know what we can publish.</p></div>
 <a id="facebook-updates" href="https://www.facebook.com/share/19cnpGGVvm/">Grimsby RA on Facebook ↗</a></div>
 <div id="who-we-are"><small>Committee &amp; officers</small>
 <div class="row">Chair <a href="mailto:chair@grimsbyra.co.uk">Chris Timson →</a></div>
+<div class="row">Vice chair <b>Rob Nunn</b></div>
 <div class="row">Secretary <a href="mailto:secretary@grimsbyra.co.uk">Chris Good →</a></div>
 <div class="row">Welfare officer <a href="mailto:welfare@grimsbyra.co.uk">Ashley Cooper →</a></div>
 <div class="row">Treasurer <a href="mailto:treasurer@grimsbyra.co.uk">Chris Timson →</a></div>
 <div class="row">President <b>Phillip Evans</b></div>
-<div class="row">Vice chair <a href="mailto:chair@grimsbyra.co.uk?subject=Vice%20chair">Vacant · Enquire →</a></div>
-<div class="row">Committee <b>Rob Nunn &amp; Martin Hepworth</b></div></div></div></section>
-</main><footer class="dark"><div class="wrap row"><div><strong>Grimsby Referees Association</strong><p>Grimsby, Cleethorpes &amp; North East Lincolnshire</p></div><a href="#resources">Resources</a><a href="#welfare">Welfare</a><a href="#home">Back to top ↑</a></div></footer>
+<div class="row">Committee members <b>Martin Hepworth &amp; George Walsh</b></div></div></div></section>
+</main><footer class="dark"><div class="wrap row"><div><strong>Grimsby Referees Association</strong><p>Grimsby, Cleethorpes &amp; North East Lincolnshire</p></div><a href="#constitutions">Constitutions</a><a href="#resources">Resources</a><a href="#welfare">Welfare</a><a href="#home">Back to top ↑</a></div></footer>
 </body></html>
