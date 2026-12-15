@@ -31,3 +31,15 @@ footer{margin-top:30px;padding:36px 0 24px;font-size:15px}footer .grid{margin:0 
 .month{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;margin:16px 0;font-size:15px}.month>*{padding:7px 0}.month button{background:var(--lime);font-weight:bold;border-radius:8px}.post img[src="pic0.jpg"]{object-position:50% 28%}.banner img[src="pic0.jpg"]{object-position:50% 24%}#game .choice{color:#082d2b}
 
 .post img.award{object-position:50% 28%}.banner img.award{object-position:50% 24%}.hero h1{letter-spacing:-.055em}@media(max-width:370px){.brand{font-size:12px}.brand img{width:34px}.brand strong{font-size:19px}.menu{padding:9px}.strip{font-size:11px}.strip .actions{gap:1px}}
+/* RA refresh */
+@media(min-width:781px){.hero img{width:min(52%,calc(50% + 130px));object-position:50% 30%}.hero:before{background:linear-gradient(90deg,#062a27 0 48%,#062a27bb 51%,transparent 64%)}.hero h1{font-size:min(4.65vw,67px)}.hero p{max-width:min(43ch,45%)}.hero .actions{max-width:48%}}
+.pitch,.nextdate{position:relative;background:radial-gradient(circle at 100% 50%,transparent 0 78px,#00644813 79px 80px,transparent 81px),linear-gradient(113deg,#fff,#eff7e8);border-left:5px solid #006448}
+.nextdate small{color:#006448}
+main section .actions{row-gap:12px}.box,.post,.grid>*,.rail>*,.split>*{min-width:0}
+#draft{white-space:pre-line;overflow-wrap:anywhere}
+a,button{overflow-wrap:anywhere}nav a{overflow-wrap:normal}
+:focus-visible{outline:3px solid #00715b;outline-offset:4px;box-shadow:0 0 0 3px white}
+.dark :focus-visible,.hero :focus-visible,.banner :focus-visible,footer :focus-visible{outline-color:var(--lime)}
+#game button:disabled{opacity:1}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:480px){.box .btn{white-space:normal}.box{padding:20px}.line{gap:8px}footer .row{align-items:flex-start}}
