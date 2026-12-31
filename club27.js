@@ -95,39 +95,68 @@ const monthName=key=>new Date(key+'-01T12:00Z').toLocaleString('en-GB',{month:'l
 const shortTitles={crofts:'Crofts Youth League',sunday:'Sunday League',gtfc:'GTFC Academy'}
 const role=id=>id==='gtfc'?'Official of the Month':'Referee of the Month'
 const fullName=id=>id==='gtfc'?'GTFC Academy':leagues[id]
-function renderAwards(list,failed=false){
- const rows=list.filter(r=>r&&r.approved===true&&Object.hasOwn(leagues,r.league)&&/^20\d\d-(0[1-9]|1[012])$/.test(r.month)&&r.month<=date.slice(0,7)&&r.name&&r.reason).sort((a,b)=>b.month.localeCompare(a.month))
- const ref=new Date(date.slice(0,7)+'-01T12:00Z')
- ref.setUTCMonth(ref.getUTCMonth()-1)
- const extra=list.filter(r=>r?.league==='special'&&r.source==='declan-ford'&&r.approved===true&&typeof r.name==='string'&&r.name.trim()&&typeof r.reason==='string'&&r.reason.trim()&&/^20\d\d-(0[1-9]|1[012])$/.test(r.month)&&r.month<=date.slice(0,7))
- const month=[ref.toISOString().slice(0,7),'2026-12',rows[0]?.month||'',...(one('#previous')?extra.map(r=>r.month):[])].sort().pop()
+function renderAwards(list,month){
+ const rows=list.filter(r=>r&&r.approved===true&&Object.hasOwn(leagues,r.league)&&/^20\d\d-(0[1-9]|1[012])$/.test(r.month)&&r.month<=month&&r.name&&r.reason).sort((a,b)=>b.month.localeCompare(a.month))
+ const extra=list.filter(r=>r?.league==='special'&&r.source==='declan-ford'&&r.approved===true&&typeof r.name==='string'&&r.name.trim()&&typeof r.reason==='string'&&r.reason.trim()&&/^20\d\d-(0[1-9]|1[012])$/.test(r.month)&&r.month<=month)
  const detail=one('#previous')
  function article(id,result){
-  const text=failed?'Awards temporarily unavailable.':result?'<strong>'+esc(result.name)+'</strong><span class="citation">'+esc(result.reason)+'</span>':'Winner to be announced.'
+  const text=result?'<strong>'+esc(result.name)+'</strong><span class="citation">'+esc(result.reason)+'</span>':'Winner to be announced.'
   return '<article class="recognition"><div><small>'+role(id)+'</small><h3>'+esc(fullName(id))+'</h3></div><p>'+text+'</p></article>'
  }
  if(awards){
   if(detail)one('#awards h2').textContent=monthName(month)
-  else one('#awards h2').insertAdjacentHTML('beforebegin','<small>'+monthName(month)+'</small>')
+  else {
+   let stamp=one('#awards .award-month')
+   if(!stamp){stamp=document.createElement('small');stamp.className='award-month';one('#awards h2').before(stamp)}
+   stamp.textContent=monthName(month)
+  }
   awards.innerHTML=Object.keys(leagues).map(id=>{
    const result=rows.find(r=>r.month===month&&r.league===id)
    if(detail)return article(id,result)
-   const status=failed?'Temporarily unavailable':result?esc(result.name):'To be announced'
+   const status=result?esc(result.name):'To be announced'
    return '<article id="award-'+id+'"><h3>'+shortTitles[id]+'</h3><p>'+status+'</p></article>'
   }).join('')
   if(detail){
    const mentions=extra
    const specialHTML=m=>mentions.filter(r=>r.month===m).map(r=>'<article class="recognition"><div><small>Special mention · Declan Ford</small><h3>'+esc(r.name)+'</h3></div><p class="citation">'+esc(r.reason)+'</p></article>').join('')
    const special=one('#special'), now=specialHTML(month)
+   if(special){special.hidden=true;special.replaceChildren()}
    if(special&&now){special.innerHTML='<h2>Special mention</h2>'+now;special.hidden=false}
    const past=[...new Set([...rows,...mentions].map(r=>r.month))].sort().reverse().filter(m=>m<month)
    detail.innerHTML=past.map(m=>'<details><summary>'+monthName(m)+'</summary>'+rows.filter(r=>r.month===m).map(r=>article(r.league,r)).join('')+specialHTML(m)+'</details>').join('')
    one('#past-awards').hidden=!past.length
   }
  }
- if(archive)archive.insertAdjacentHTML('afterbegin',rows.map(r=>'<div class="line"><span>'+esc(r.name)+'<em>'+esc(leagues[r.league])+' · '+esc(r.reason)+'</em></span><b>'+monthName(r.month)+'</b></div>').join(''))
+ if(archive)many('#archive .monthly-result').forEach(el=>el.remove())
+ if(archive)archive.insertAdjacentHTML('afterbegin',rows.map(r=>'<div class="line monthly-result"><span>'+esc(r.name)+'<em>'+esc(leagues[r.league])+' · '+esc(r.reason)+'</em></span><b>'+monthName(r.month)+'</b></div>').join(''))
 }
-if(awards||archive)fetch('awards.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>renderAwards(data)).catch(()=>renderAwards([],true))
+if(awards||archive){
+ let last='',loading=false
+ const readJSON=async (url,options={})=>{
+  const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000),...options})
+  if(!res.ok)throw Error('Unavailable')
+  return res.json()
+ }
+ async function refreshAwards(){
+  if(loading)return
+  loading=true
+  try{
+   const month=await readJSON('https://aweznnljnhmrdbkcqwcb.supabase.co/rest/v1/rpc/gra_award_month',{method:'POST',headers:{apikey:'sb_publishable_JNZFhfHo9gAFSpSDlnpXYA_5imrx8d6','Content-Type':'application/json'},body:'{}'})
+   if(typeof month!=='string'||!/^20\d\d-(0[1-9]|1[012])$/.test(month))throw Error('Invalid month')
+   if(last===month)return
+   const data=await readJSON('awards.json')
+   if(!Array.isArray(data))throw Error('Invalid awards')
+   renderAwards(data,month)
+   last=month
+  }catch{
+   if(!last&&awards)awards.innerHTML='<p>Awards temporarily unavailable. Please try again shortly.</p>'
+  }finally{loading=false}
+ }
+ refreshAwards()
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAwards()})
+ addEventListener('pageshow',e=>{if(e.persisted)refreshAwards()})
+ setInterval(()=>{if(!document.hidden&&(!last||last<today().slice(0,7)))refreshAwards()},60000)
+}
 if(!one("#week")&&!reduced&&'IntersectionObserver'in window){
  const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
  if(!isIntersecting)return
