@@ -1,0 +1,123 @@
+(() => {
+const one=s=>document.querySelector(s), many=s=>[...document.querySelectorAll(s)]
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const date=today(), next=byDate(date).upcoming[0], ticket=one('.ticket')
+const until=d=>Math.round((Date.parse(d)-Date.parse(date))/86400000)
+const label=d=>until(d)===0?'Today':until(d)===1?'Tomorrow':until(d)+' days to go'
+if(next){
+ const dt=new Date(next.date+'T12:00:00Z'), month=dt.toLocaleString('en-GB',{month:'short',timeZone:'UTC'})
+ if(ticket){
+ ticket.innerHTML='<b>'+dt.getUTCDate()+'<em>'+month+'</em></b><span><small>Next meeting</small>'+label(next.date)+'</span>'
+ ticket.hidden=false
+ }
+ if(one('#remaining'))one('#remaining').textContent=label(next.date)+' · '+pretty(next.date)
+ if(one('.nextdate small'))one('.nextdate small').insertAdjacentHTML('beforeend','<span>'+label(next.date)+'</span>')
+}
+const story=one('#latest')
+if(story){
+ const cards=many('.stories article'), control=one('.controls'), [prev,forward,toggle]=control.querySelectorAll('button')
+ let current=0, playing=!reduced,timer,hovered=false
+ const cue=()=>{
+ clearTimeout(timer)
+ if(playing&&!hovered&&!document.hidden&&!story.contains(document.activeElement)) timer=setTimeout(()=>show(current+1),8500)
+ }
+ function show(n){
+ current=(n+cards.length)%cards.length
+ cards.forEach((c,i)=>c.hidden=i!==current)
+ control.querySelector('span').textContent=(current+1)+' / '+cards.length
+ toggle.textContent=playing?'Pause':'Play'
+ cue()
+ }
+ function manual(n){playing=false;show(n)}
+ prev.onclick=()=>manual(current-1)
+ forward.onclick=()=>manual(current+1)
+ toggle.onclick=()=>{playing=!playing;show(current);if(playing)toggle.blur()}
+ story.addEventListener('mouseenter',()=>{hovered=true;cue()})
+ story.addEventListener('mouseleave',()=>{hovered=false;cue()})
+ story.addEventListener('focusin',cue)
+ story.addEventListener('focusout',()=>setTimeout(cue,0))
+ document.addEventListener('visibilitychange',cue)
+ let start
+ story.addEventListener('touchstart',e=>start=e.touches[0],{passive:true})
+ story.addEventListener('touchend',e=>{if(!start)return;let t=e.changedTouches[0],dx=start.clientX-t.clientX
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(start.clientY-t.clientY))manual(current+Math.sign(dx))
+ start=null},{passive:true})
+ control.hidden=false
+ story.setAttribute('aria-label','Local news carousel')
+ control.querySelector('span').setAttribute('aria-live','polite')
+ show(0)
+}
+const awards=one('[data-awards]'),archive=one('#archive')
+const leagues={crofts:'Crofts Estate Agents Youth Football League',sunday:'Grimsby, Cleethorpes & District Sunday Football League'}
+const monthName=key=>new Date(key+'-01T12:00Z').toLocaleString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'})
+const cup='<svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M16 7h32v14c0 27-32 27-32 0zM16 12H5q0 20 15 20m28-20h11q0 20-15 20M32 41v12m-13 4h26M23 53h18"/></svg>'
+function renderAwards(list,failed=false){
+ const rows=list.filter(r=>r&&r.approved===true&&Object.hasOwn(leagues,r.league)&&/^20\d\d-(0[1-9]|1[012])$/.test(r.month)&&r.month<=date.slice(0,7)&&r.name&&r.reason).sort((a,b)=>b.month.localeCompare(a.month))
+ const ref=new Date(date.slice(0,7)+'-01T12:00Z')
+ ref.setUTCMonth(ref.getUTCMonth()-1)
+ const month=[ref.toISOString().slice(0,7),'2026-12',rows[0]?.month||''].sort().pop()
+ if(awards) awards.innerHTML=Object.entries(leagues).map(([id,title])=>{
+ const result=rows.find(r=>r.month===month&&r.league===id)
+ return '<article class="box dark">'+cup+'<small>'+monthName(month)+'</small><h3>'+esc(title)+'</h3><p>'+(failed?'Awards temporarily unavailable.':result?'<b>'+esc(result.name)+'</b><br>'+esc(result.reason):'Winner to be announced.')+'</p></article>'
+ }).join('')
+ if(archive)archive.insertAdjacentHTML('afterbegin',rows.map(r=>'<div class="line"><span>'+esc(r.name)+'<em>'+esc(leagues[r.league])+' · '+esc(r.reason)+'</em></span><b>'+monthName(r.month)+'</b></div>').join(''))
+}
+if(awards||archive)fetch('awards.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>renderAwards(data)).catch(()=>renderAwards([],true))
+if(!reduced&&'IntersectionObserver'in window){
+ const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+ if(!isIntersecting)return
+ io.unobserve(target)
+ if(target.getBoundingClientRect().top>0)target.classList.add('entering')
+ target.querySelectorAll('[data-count]').forEach(el=>{
+ const goal=Number(el.textContent),now=performance.now()
+ function tick(t){const f=Math.min(1,Math.max(0,(t-now)/900));el.textContent=Math.round(goal*(1-(1-f)**3));if(f<1)requestAnimationFrame(tick)}
+ requestAnimationFrame(tick)
+ })
+ }),{rootMargin:'0px 0px 40px'})
+ many('main>section:not(#latest)').forEach(s=>io.observe(s))
+}
+many('.gallery img').forEach(img=>{
+ const btn=document.createElement('button')
+ img.before(btn);btn.append(img);btn.setAttribute('aria-label','Enlarge '+img.alt)
+ btn.onclick=()=>{
+ const dialog=document.createElement('dialog')
+ dialog.innerHTML='<button>Close photo ×</button>'
+ dialog.append(img.cloneNode());document.body.append(dialog)
+ dialog.onclick=()=>dialog.close()
+ dialog.onclose=()=>{dialog.remove();btn.focus()}
+ dialog.showModal()
+ }
+})
+const drill=one('#drill')
+if(drill){
+ const bank=[
+ ['A corner kick goes straight into the opponents’ goal.','Goal','Goal kick','A goal can be scored directly against the opponents from a corner kick.',17],
+ ['A kick-off goes straight into the kicker’s own goal.','Goal','Corner kick','A direct own goal from a kick-off gives the opponents a corner.',8],
+ ['A legal throw goes straight into the thrower’s own goal.','Corner kick','Retake','Neither side can score directly from a throw-in.',15],
+ ['The ball hits a corner flag, stays on the field and is still moving.','Dropped ball','Play on','Rebounding from a corner flag does not put the ball out of play.',9],
+ ['A player in an offside position receives the ball directly from a corner.','Play on','Indirect free kick','There is no offside offence directly from a corner.',11],
+ ['Can a player cover a metal ring with tape and wear it during play?','Yes','No','Jewellery must be removed. Tape is not a substitute.',4],
+ ['An indirect free kick is correctly signalled and goes untouched into the opponents’ goal.','Goal kick','Goal','Another player must touch the ball before a goal can be scored.',13],
+ ['A goalkeeper throws the ball directly into the other team’s goal.','Goal','Goal kick','A direct throw by the goalkeeper cannot score.',10],
+ ['A goal kick is kicked and clearly moves but stays inside the penalty area. Is it in play?','Yes','No','The ball no longer has to leave the penalty area.',16],
+ ['The ball is over the touchline but part of it still overhangs the line.','Throw-in','Play on','The whole ball must pass over the whole line.',9]]
+ let n=0,score=0
+ function ask(){
+ const [q,a,b,why,law]=bank[n]
+ drill.innerHTML='<small>Decision '+(n+1)+' of 10</small><h3>'+esc(q)+'</h3><button class="pill">'+esc(a)+'</button><button class="pill">'+esc(b)+'</button><div aria-live="polite"></div>'
+ drill.querySelector('button').focus()
+ drill.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
+ const correct=i===n%2
+ if(correct)score++
+ drill.querySelectorAll('button').forEach(b=>b.disabled=true)
+ drill.querySelector('div').innerHTML='<p><b>'+(correct?'Correct. ':'The answer is '+esc(n%2?b:a)+'. ')+'</b>'+esc(why)+' <a href="https://www.theifab.com/laws/latest/'+laws[law]+'/">Law '+law+' ↗</a></p><button class="btn">'+(n===9?'Finish':'Next decision →')+'</button>'
+ const advance=drill.querySelector('.btn')
+ advance.focus()
+ advance.onclick=()=>{if(++n<10)return ask()
+ drill.innerHTML='<h3>'+score+' out of 10</h3><button class="btn">Try again</button>'
+ drill.querySelector('button').focus();drill.querySelector('button').onclick=()=>{n=score=0;ask()}}
+ })
+ }
+ drill.querySelector('button').onclick=ask
+}
+})()

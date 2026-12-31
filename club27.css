@@ -1,0 +1,85 @@
+[hidden]{display:none!important}
+:root{scroll-padding-top:24px;--lift:0 14px 34px #082d2b12}
+body{background:linear-gradient(#f0f4ee,#fafbf8 1600px,#f2f6f1)}
+header{position:relative;z-index:5}
+.hero h1 span{width:fit-content;position:relative}
+.hero h1 span:after{content:"";position:absolute;bottom:-.11em;left:0;width:100%;height:.1em;border-radius:100%;border-top:3px solid var(--lime);transform:rotate(-1.6deg)}
+.hero p{margin-top:28px}
+.proof{display:flex;gap:9px;align-items:center;font-weight:600;font-size:14px;margin-top:26px;color:#e7efe6}
+.proof i{width:4px;height:4px;background:var(--lime);border-radius:50%}
+.ticket{position:absolute;bottom:84px;right:max(5%,calc(50% - 570px));display:flex;gap:15px;align-items:center;background:#052e2bef;border:1px solid #ffffff55;box-shadow:0 14px 34px #0002;border-radius:16px;padding:12px 20px 12px 12px;text-decoration:none;line-height:1.15;font-size:17px}
+.ticket b{display:grid;text-align:center;color:var(--ink);background:var(--lime);padding:6px 11px;border-radius:9px;font-size:24px}
+.ticket em{font:800 11px Arial;text-transform:uppercase;letter-spacing:.08em}
+.ticket small{margin:0 0 5px;color:var(--lime);font-size:10px}
+.ticket:after{content:"↗";font-size:20px}
+.btn,.tile,.post,.box,.ticket,.controls button{transition:transform .25s,box-shadow .25s,background-color .25s}
+.box,.post,.portrait{box-shadow:0 5px 20px #082d2b08;border-radius:20px}
+@media(hover:hover){.tile:hover,.btn:hover,.ticket:hover,.controls button:hover{transform:translateY(-3px);box-shadow:var(--lift)}.post:hover,.box:has(a):hover{box-shadow:var(--lift)}}
+.nextdate{position:relative;overflow:hidden;background:linear-gradient(125deg,#fff,#e7f3dc)}
+.nextdate small{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nextdate small span{background:var(--ink);color:var(--lime);border-radius:99px;padding:5px 11px;letter-spacing:.06em}
+#latest .row{margin-bottom:24px}
+.stories .post{display:grid;grid-template-columns:1fr 1.1fr;align-items:center}
+.stories img{height:100%;min-height:330px;max-height:380px;object-position:50% 38%}
+.stories .post>div{padding:clamp(25px,4vw,66px)}
+.stories h3{font-size:clamp(28px,3.1vw,46px)}
+.stories a,.portrait a,#fixtures a{color:var(--green)}
+.controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px;font-weight:bold;font-size:15px;font-variant-numeric:tabular-nums}
+.controls button{background:white;border:1px solid var(--line);min-height:44px;min-width:44px;border-radius:40px;font-weight:700;font-size:20px}
+.controls button:last-child{font-size:14px;padding:0 16px}
+.controls button:hover{background:var(--lime);color:var(--ink)}
+[data-awards] .box{position:relative;overflow:hidden;background:linear-gradient(122deg,#082d2b,#11533e)}
+[data-awards] svg{width:100px;position:absolute;right:-8px;bottom:-10px;color:var(--lime);opacity:.13;transform:rotate(12deg)}
+[data-awards] h3{max-width:85%;font-size:clamp(23px,2vw,32px)}
+[data-awards] p{max-width:90%}
+.portrait{background:white;display:grid;grid-template-columns:40% 1fr;overflow:hidden;border:1px solid var(--line)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.portrait>div{padding:28px;align-self:center}
+.numbers,.joinband{display:grid;gap:32px}
+.numbers{grid-template-columns:repeat(3,1fr);margin-top:28px}
+.numbers div{border-left:3px solid #8eba27;padding:0 20px;line-height:1.4}
+.numbers strong{display:block;letter-spacing:-.065em;font:800 clamp(44px,5vw,72px)/1 Arial;color:var(--green);margin-bottom:10px}
+.joinband{grid-template-columns:1.25fr 1fr;align-items:center;border-radius:24px;background:radial-gradient(circle at 90% 15%,#196449,#082d2b 60%);padding:clamp(26px,5vw,72px)}
+.prices{background:#ffffff0e;border:1px solid #ffffff38;padding:22px;border-radius:16px}
+.prices div,.social{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.prices b{font-size:27px;color:var(--lime)}
+.prices p{font-size:14px}
+.gallery button{padding:0;border-radius:16px;overflow:hidden;cursor:zoom-in}
+dialog{padding:12px;border:none;background:var(--ink);color:white;border-radius:18px;max-width:95vw}
+dialog::backdrop{background:#021715db}
+dialog img{max-height:75vh;max-width:85vw;display:block;border-radius:9px}
+dialog button{padding:10px;color:var(--lime);font-weight:bold}
+#drill{margin:24px 0}
+#drill button{margin:6px 8px 6px 0}
+#drill button:disabled{color:var(--ink);opacity:.75}
+@media(max-width:780px){
+.proof{font-size:clamp(10px,3.05vw,14px);gap:6px;margin-top:19px}
+.ticket{bottom:54px;right:5%;font-size:14px;gap:10px;padding:7px 13px 7px 7px}
+.ticket b{font-size:18px;padding:5px 8px}
+.stories .post,.joinband{grid-template-columns:1fr}
+.stories img{min-height:0;height:52vw}
+.numbers{grid-template-columns:1fr;gap:20px}
+.numbers div{display:grid;align-items:center;grid-template-columns:80px 1fr;gap:15px;padding:0 0 0 12px}
+.numbers strong{margin-bottom:0}
+.portrait>div{padding:20px}
+.portrait img{object-fit:contain;background:#e5e9df}
+section.wrap{padding-bottom:36px}
+}
+@media(max-width:510px){.portrait{grid-template-columns:1fr}.portrait img{height:74vw;object-fit:cover;object-position:50% 21%}.joinband{gap:22px}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes focusIn{from{transform:scale(1.04)}to{transform:none}}
+.hero>img,.banner>img{animation:focusIn 1.4s ease-out}
+.hero .wrap>*,.ticket,.banner h1,.entering,.stories .post:not([hidden]){animation:arrive .56s ease-out backwards}
+.hero h1{animation-delay:.08s}.hero p{animation-delay:.15s}.hero .actions{animation-delay:.2s}.proof,.ticket{animation-delay:.29s}
+}
+@media print{.controls,.ticket{display:none}}
+.ticket:after{content:"→"}
+@media(min-width:781px) and (max-width:1000px){.proof{font-size:12px;gap:6px}}
+.stories{display:grid;grid-template-columns:minmax(0,1fr)}
+.stories .post{grid-area:1/1}
+.stories .post[hidden]{display:grid!important;visibility:hidden;pointer-events:none}
+.stories .post img{max-height:none;height:100%;position:absolute;width:100%;inset:0}
+.stories .post{position:relative}
+@media(min-width:781px){.stories .post img{width:47.62%}.stories .post>div{grid-column:2;min-height:340px;display:flex;flex-direction:column;justify-content:center}}
+@media(max-width:780px){.stories .post img{position:static;height:52vw}.stories .post{align-content:start}}
