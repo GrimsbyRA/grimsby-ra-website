@@ -1,3 +1,17 @@
+// Public site credit
+{
+ const row = document.querySelector('footer .row');
+ if (row && !row.querySelector('[data-design-credit]')) {
+  const credit = document.createElement('a');
+  credit.dataset.designCredit = 'true';
+  credit.href = 'https://webanddone.co.uk/?utm_source=grimsby_ra&utm_medium=referral&utm_campaign=site_credit';
+  credit.rel = 'nofollow noopener';
+  credit.target = '_blank';
+  credit.textContent = 'Built by Web & Done';
+  credit.style.cssText = 'font-size:14px;text-decoration:underline;text-underline-offset:3px';
+  row.insertBefore(credit, row.querySelector('a[href="#top"]'));
+ }
+}
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const day=86400000,pretty=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/London'});
