@@ -1,3 +1,19 @@
+// Count a public page load without sending a visitor ID, URL or referrer.
+;(() => {
+  if (!['grimsbyreferees.co.uk', 'www.grimsbyreferees.co.uk'].includes(location.hostname)) return
+  const count = () => {
+    const slug = location.pathname.slice(1).replace(/\.html$/, '') || 'index'
+    if (!'index events news development hub about contact membership parents awards quiz appointments honours welfare documents'.split(' ').includes(slug)) return
+    fetch('https://aweznnljnhmrdbkcqwcb.supabase.co/rest/v1/rpc/gra_count_page', {
+      method: 'POST', referrerPolicy: 'no-referrer', credentials: 'omit', keepalive: true,
+      headers: {apikey: 'sb_publishable_JNZFhfHo9gAFSpSDlnpXYA_5imrx8d6', 'Content-Type': 'application/json'},
+      body: JSON.stringify({page_slug: slug})
+    }).catch(() => {})
+  }
+  if (document.prerendering) document.addEventListener('prerenderingchange', count, {once: true})
+  else count()
+})();
+
 (() => {
 const one=s=>document.querySelector(s), many=s=>[...document.querySelectorAll(s)]
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
