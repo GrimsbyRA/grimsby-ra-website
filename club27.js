@@ -15,7 +15,7 @@ if(next){
  link.innerHTML='<b>'+shortDate+'</b><span>Next meeting</span><strong>'+label(next.date)+'</strong>'
  rail.append(link)
  lane.append(rail)
- one('header').after(lane)
+ one('header').append(lane)
  if(one('#remaining'))one('#remaining').textContent=label(next.date)+' · '+pretty(next.date)
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
  let frame
@@ -39,6 +39,21 @@ if(next){
  }
  place()
 }
+// Allow the stacked logo to scroll away, leaving the full menu and meeting rail.
+const mast=one('header'), navigation=one('#primary')
+function reserveHeader(){
+ const stacked=matchMedia('(max-width:1120px)').matches
+ const inset=stacked?Math.max(0,navigation.offsetTop-3):0
+ mast.style.setProperty('--logo-height',inset+'px')
+ document.documentElement.style.setProperty('--menu-clearance',(mast.offsetHeight-inset+14)+'px')
+}
+reserveHeader()
+if('ResizeObserver' in window){
+ const sizeObserver=new ResizeObserver(reserveHeader)
+ sizeObserver.observe(mast)
+ sizeObserver.observe(navigation)
+}
+addEventListener('resize',reserveHeader)
 const story=one('#latest')
 if(story){
  const cards=many('.stories article'), control=one('.controls'), [prev,forward,toggle]=control.querySelectorAll('button')
@@ -74,7 +89,8 @@ if(story){
  show(0)
 }
 const awards=one('[data-awards]'),archive=one('#archive')
-const leagues={crofts:'Crofts Estate Agents Youth Football League',sunday:'Grimsby, Cleethorpes & District Sunday Football League'}
+const leagues={crofts:'Crofts Estate Agents Youth Football League',sunday:'Grimsby, Cleethorpes & District Sunday Football League',gtfc:'GTFC Academy Official of the Month'}
+many('footer a[href="news.html#awards"]').forEach(a=>a.textContent='Monthly awards')
 const monthName=key=>new Date(key+'-01T12:00Z').toLocaleString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'})
 const cup='<svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M16 7h32v14c0 27-32 27-32 0zM16 12H5q0 20 15 20m28-20h11q0 20-15 20M32 41v12m-13 4h26M23 53h18"/></svg>'
 function renderAwards(list,failed=false){
@@ -82,9 +98,10 @@ function renderAwards(list,failed=false){
  const ref=new Date(date.slice(0,7)+'-01T12:00Z')
  ref.setUTCMonth(ref.getUTCMonth()-1)
  const month=[ref.toISOString().slice(0,7),'2026-12',rows[0]?.month||''].sort().pop()
+ if(awards) one('#awards h2').insertAdjacentHTML('beforebegin','<small>'+monthName(month)+'</small>')
  if(awards) awards.innerHTML=Object.entries(leagues).map(([id,title])=>{
  const result=rows.find(r=>r.month===month&&r.league===id)
- return '<article class="box dark">'+cup+'<small>'+monthName(month)+'</small><h3>'+esc(title)+'</h3><p>'+(failed?'Awards temporarily unavailable.':result?'<b>'+esc(result.name)+'</b><br>'+esc(result.reason):'Winner to be announced.')+'</p></article>'
+ return '<article class="box dark" id="award-'+id+'" aria-label="'+esc(title)+'">'+cup+'<small>'+(id==='gtfc'?'Official of the Month':'Referee of the Month')+'</small><h3>'+esc(id==='gtfc'?'GTFC Academy':title)+'</h3><p>'+(failed?'Awards temporarily unavailable.':result?'<b>'+esc(result.name)+'</b><br>'+esc(result.reason):'Winner to be announced.')+'</p>'+(id==='gtfc'?'<a href="development.html#academy">About the Academy →</a>':'')+'</article>'
  }).join('')
  if(archive)archive.insertAdjacentHTML('afterbegin',rows.map(r=>'<div class="line"><span>'+esc(r.name)+'<em>'+esc(leagues[r.league])+' · '+esc(r.reason)+'</em></span><b>'+monthName(r.month)+'</b></div>').join(''))
 }

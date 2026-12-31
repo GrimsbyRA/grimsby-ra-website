@@ -235,3 +235,24 @@ header #primary{display:flex}
 @media(prefers-reduced-motion:reduce){.meeting-rail:before{background:#ffffff38}}
 }
 @media print{.meeting-lane{display:none}}
+
+@media screen {
+ html,html:has(.meeting-lane){scroll-padding-top:var(--menu-clearance,160px)}
+ body>header{position:sticky;top:calc(-1 * var(--logo-height,0px));z-index:8;border:0;box-shadow:0 2px 8px #03252013}
+ header .meeting-lane{position:relative;top:auto;z-index:auto}
+ #awards [data-awards]{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
+ #awards [data-awards] article{overflow:visible;overflow-wrap:anywhere}
+ #awards [data-awards] a{display:inline-block;font-size:15px;margin-top:12px}
+ #awards [data-awards] a:hover{color:var(--green);text-decoration:underline}
+ #awards [data-awards] p{max-width:none}
+ @media(max-width:850px){
+  #awards [data-awards]{grid-template-columns:1fr;gap:26px}
+  #awards [data-awards] article+article{border-top:1px solid var(--line);padding-top:26px}
+ }
+ @media(max-height:500px){
+  header .meeting-lane{padding-block:3px}
+  header .meeting-chip{font-size:12px;padding-block:1px}
+  header #primary a,header #primary .btn{min-height:30px;padding-block:4px}
+  header .wrap{padding-block:5px}
+ }
+}
