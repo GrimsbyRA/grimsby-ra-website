@@ -1,0 +1,17 @@
+.scoreModes{display:inline-flex;background:#e5eee7;border-radius:14px;padding:4px;gap:4px;max-width:100%}
+.scoreModes button{border-radius:11px;min-height:44px;font-weight:700;padding:8px clamp(12px,3vw,26px)}
+.scoreModes [aria-pressed=true]{background:var(--ink);color:white}
+#modeNote{font-size:15px;margin:14px 0 4px}
+#updated{font-size:14px;margin:0}
+#roundDates{font-weight:bold}
+#naming{margin:20px 0;padding:16px;background:#ffffffcc;border-radius:12px;border:1px solid var(--line)}
+#naming .opt{display:flex;gap:12px;align-items:start;margin:0;font-size:16px;cursor:pointer}
+#naming .opt input{width:21px;height:21px;flex:none;margin:3px 0 0;accent-color:var(--green)}
+#nameNotice{font-size:15px;line-height:1.5;margin-top:8px}
+.standing table[data-order=weekly] tr>:nth-child(4),.standing table[data-order=overall] tr>:nth-child(5){color:#005a3d;font-weight:bold;background:#0064480c}
+.standing th[scope=row]{overflow-wrap:anywhere;max-width:120px}
+.standing th em{font-size:12px}
+#leaderboard~.split{gap:20px}
+#leaderboard~.split .standing{padding:clamp(12px,1.7vw,24px)}
+@media(max-width:1000px){#leaderboard~.split{grid-template-columns:1fr}}
+@media(max-width:460px){.standing tr>:nth-child(3){display:none}.standing th,.standing td{padding:11px 3px}.standing thead th{font-size:12px}#leaderboard~.split .standing{padding:16px 10px}.standing table{font-size:14px}}

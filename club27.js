@@ -99,7 +99,8 @@ function renderAwards(list,failed=false){
  const rows=list.filter(r=>r&&r.approved===true&&Object.hasOwn(leagues,r.league)&&/^20\d\d-(0[1-9]|1[012])$/.test(r.month)&&r.month<=date.slice(0,7)&&r.name&&r.reason).sort((a,b)=>b.month.localeCompare(a.month))
  const ref=new Date(date.slice(0,7)+'-01T12:00Z')
  ref.setUTCMonth(ref.getUTCMonth()-1)
- const month=[ref.toISOString().slice(0,7),'2026-12',rows[0]?.month||''].sort().pop()
+ const extra=list.filter(r=>r?.league==='special'&&r.source==='declan-ford'&&r.approved===true&&typeof r.name==='string'&&r.name.trim()&&typeof r.reason==='string'&&r.reason.trim()&&/^20\d\d-(0[1-9]|1[012])$/.test(r.month)&&r.month<=date.slice(0,7))
+ const month=[ref.toISOString().slice(0,7),'2026-12',rows[0]?.month||'',...(one('#previous')?extra.map(r=>r.month):[])].sort().pop()
  const detail=one('#previous')
  function article(id,result){
   const text=failed?'Awards temporarily unavailable.':result?'<strong>'+esc(result.name)+'</strong><span class="citation">'+esc(result.reason)+'</span>':'Winner to be announced.'
@@ -115,8 +116,12 @@ function renderAwards(list,failed=false){
    return '<article id="award-'+id+'"><h3>'+shortTitles[id]+'</h3><p>'+status+'</p></article>'
   }).join('')
   if(detail){
-   const past=[...new Set(rows.map(r=>r.month))].filter(m=>m<month)
-   detail.innerHTML=past.map(m=>'<details><summary>'+monthName(m)+'</summary>'+rows.filter(r=>r.month===m).map(r=>article(r.league,r)).join('')+'</details>').join('')
+   const mentions=extra
+   const specialHTML=m=>mentions.filter(r=>r.month===m).map(r=>'<article class="recognition"><div><small>Special mention · Declan Ford</small><h3>'+esc(r.name)+'</h3></div><p class="citation">'+esc(r.reason)+'</p></article>').join('')
+   const special=one('#special'), now=specialHTML(month)
+   if(special&&now){special.innerHTML='<h2>Special mention</h2>'+now;special.hidden=false}
+   const past=[...new Set([...rows,...mentions].map(r=>r.month))].sort().reverse().filter(m=>m<month)
+   detail.innerHTML=past.map(m=>'<details><summary>'+monthName(m)+'</summary>'+rows.filter(r=>r.month===m).map(r=>article(r.league,r)).join('')+specialHTML(m)+'</details>').join('')
    one('#past-awards').hidden=!past.length
   }
  }
@@ -149,7 +154,7 @@ many('.gallery img').forEach(img=>{
  }
 })
 const drill=one('#drill')
-if(drill){
+if(drill&&typeof roundIndex==='function'){startPractice(drill)}else if(drill){
  const bank=[
  ['A corner kick goes straight into the opponents’ goal.','Goal','Goal kick','A goal can be scored directly against the opponents from a corner kick.',17],
  ['A kick-off goes straight into the kicker’s own goal.','Goal','Corner kick','A direct own goal from a kick-off gives the opponents a corner.',8],
