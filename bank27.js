@@ -1,4 +1,4 @@
-const meetings=[{"date":"2027-02-01","title":"Grimsby RA meeting","time":"","venue":"","topic":""},{"date":"2027-04-05","title":"Grimsby RA meeting","time":"","venue":"","topic":""},{"date":"2027-05-10","title":"Grimsby RA Annual General Meeting (AGM)","time":"","venue":"","topic":""}];
+const meetings=[{"date":"2027-02-01","title":"Assistant Referee Training Session","time":"19:00","venue":"Wilton Fields","topic":""},{"date":"2027-04-05","title":"Cup Final Preparations","time":"19:00","venue":"Wilton Fields","topic":""},{"date":"2027-05-10","title":"Annual General Meeting (AGM)","time":"19:00","venue":"Wilton Fields","topic":""}];
 // Only include adult appointments already approved for public display.
 // Fields: date (YYYY-MM-DD), name, role, competition, publicApproval (true), adult (true), url (public match listing).
 const appointments=[];
