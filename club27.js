@@ -1,22 +1,28 @@
 (() => {
 const one=s=>document.querySelector(s), many=s=>[...document.querySelectorAll(s)]
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-const date=today(), next=byDate(date).upcoming[0], ticket=one('.ticket')
+const date=today(), next=byDate(date).upcoming[0], ticket=one('.ticket')||document.createElement('a')
 const until=d=>Math.round((Date.parse(d)-Date.parse(date))/86400000)
 const label=d=>until(d)===0?'Today':until(d)===1?'Tomorrow':until(d)+' days to go'
 if(next){
  const dt=new Date(next.date+'T12:00:00Z'), month=dt.toLocaleString('en-GB',{month:'short',timeZone:'UTC'})
  if(ticket){
+ ticket.className='ticket'
+ ticket.href='events.html#dates'
+ ticket.setAttribute('aria-label','Next meeting, '+pretty(next.date)+', '+label(next.date)+'. View details')
+ const header=one('.hero,.banner')
+ if(header) (header.querySelector('.sky')?header.querySelector('.wrap'):header).append(ticket)
+ 
  ticket.innerHTML='<b>'+dt.getUTCDate()+'<em>'+month+'</em></b><span><small>Next meeting</small>'+label(next.date)+'</span>'
  ticket.hidden=false
  }
  if(one('#remaining'))one('#remaining').textContent=label(next.date)+' · '+pretty(next.date)
- if(one('.nextdate small'))one('.nextdate small').insertAdjacentHTML('beforeend','<span>'+label(next.date)+'</span>')
+
 }
 const story=one('#latest')
 if(story){
  const cards=many('.stories article'), control=one('.controls'), [prev,forward,toggle]=control.querySelectorAll('button')
- let current=0, playing=!reduced,timer,hovered=false
+ let current=0, playing=false,timer,hovered=false
  const cue=()=>{
  clearTimeout(timer)
  if(playing&&!hovered&&!document.hidden&&!story.contains(document.activeElement)) timer=setTimeout(()=>show(current+1),8500)
@@ -63,7 +69,7 @@ function renderAwards(list,failed=false){
  if(archive)archive.insertAdjacentHTML('afterbegin',rows.map(r=>'<div class="line"><span>'+esc(r.name)+'<em>'+esc(leagues[r.league])+' · '+esc(r.reason)+'</em></span><b>'+monthName(r.month)+'</b></div>').join(''))
 }
 if(awards||archive)fetch('awards.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>renderAwards(data)).catch(()=>renderAwards([],true))
-if(!reduced&&'IntersectionObserver'in window){
+if(!one("#week")&&!reduced&&'IntersectionObserver'in window){
  const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
  if(!isIntersecting)return
  io.unobserve(target)

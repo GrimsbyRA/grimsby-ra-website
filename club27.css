@@ -83,3 +83,115 @@ section.wrap{padding-bottom:36px}
 .stories .post{position:relative}
 @media(min-width:781px){.stories .post img{width:47.62%}.stories .post>div{grid-column:2;min-height:340px;display:flex;flex-direction:column;justify-content:center}}
 @media(max-width:780px){.stories .post img{position:static;height:52vw}.stories .post{align-content:start}}
+
+/* Open layouts and a quieter type scale */
+@media screen{
+body{background:#fbfcfa;line-height:1.65}
+main>section.wrap{padding:clamp(48px,5.6vw,82px) 0}
+main>section.wrap+section.wrap{padding-top:0}
+main>section.wrap{max-width:1090px}
+.grid,.split,.rail,.gallery{gap:clamp(22px,2.6vw,38px);margin-top:32px}
+.box,.post,.portrait,.box:has(a):hover,.post:hover{box-shadow:none;border-radius:14px}
+.box,.post div{padding:clamp(24px,2.65vw,40px)}
+h2,.box h2{font-size:clamp(28px,2.65vw,39px);line-height:1.15;letter-spacing:-.04em}
+h3{line-height:1.21;letter-spacing:-.03em}
+small{letter-spacing:.105em;font-size:11.5px}
+p{margin:16px 0 24px}
+.banner .wrap{padding-block:clamp(52px,6vw,92px)}
+.hero h1 span:after{display:none}
+.hero .wrap>*{animation:none}
+.hero p{line-height:1.65;margin:26px 0 32px}
+.hero h1{line-height:1.06}
+.quick.wrap{padding:0;margin:0 auto;background:none;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line);max-width:1090px;display:flex;justify-content:space-evenly;align-items:center}
+.quick .tile{padding:22px 0;justify-content:center;font-size:16px;flex:1;color:var(--green);border:0}
+.quick .tile:hover{box-shadow:none;transform:none;text-decoration:underline}
+main:has(#week) section.wrap{padding:clamp(56px,6.3vw,94px) 0}
+main:has(#week) section+section{border-top:1px solid var(--line)}
+#week .split,#awards .split{gap:8%}
+#week .split{margin:0}
+#week .box,#action .box,#awards details .box,#support .box{background:none;padding:0;border:0;border-radius:0}
+#week .box{display:flex;flex-direction:column;align-items:flex-start}
+#week .box p{margin:14px 0 22px}
+#week .box a,#support a,#action a,#awards a{color:var(--green)}
+#week .box>a{margin-top:auto}
+.nextdate small span{background:none;color:var(--green);padding:0;letter-spacing:inherit}
+.nextdate small span:before{content:'·';padding-right:12px}
+#latest .row{margin-bottom:36px}
+.stories .post{background:transparent;border:0;border-radius:0}
+.stories img{border-radius:15px}
+.stories h3{font-size:clamp(25px,2.25vw,34px)}
+.stories .post div{padding-right:0}
+#latest .controls{justify-content:flex-start;gap:18px;margin-top:20px}
+.controls button,.controls button:hover{background:none;box-shadow:none;transform:none;border:1px solid var(--line);color:var(--green)}
+.controls button:last-child{display:none}
+[data-awards] .box.dark{color:var(--ink);padding:0;background:none;border-radius:0}
+[data-awards] svg{display:none}
+[data-awards] h3{font-size:21px;max-width:100%;line-height:1.34}
+[data-awards] .dark p{color:#425e55;margin:10px 0 0}
+[data-awards] .dark small{color:var(--green)}
+#awards details{margin-top:32px;border-top:1px solid var(--line)}
+#awards details .box,#action details>*:not(summary){padding-block:12px 32px}
+#action h2{margin-bottom:30px}
+#action summary,#awards summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:18px;padding:23px 0;font-weight:600}
+summary::-webkit-details-marker{display:none}
+#action summary:after,#awards summary:after{content:'+';font-size:24px;font-weight:400;color:var(--green)}
+#action details[open] summary:after,#awards details[open] summary:after{content:'−'}
+#action details:first-of-type{border-top:1px solid var(--line)}
+#action .portrait{max-width:680px;background:none;border:0}
+#action .portrait img{border-radius:14px}
+#action .numbers{margin:0}
+main:has(#week) #action{padding-bottom:24px}
+main:has(#week) .social{border:none;padding-top:0;font-size:15px}
+main:has(#week) .social+section{border:0;padding-top:0}
+.joinband{background:var(--ink);border-radius:16px;gap:9%}
+.prices{padding:0;background:transparent;border:0}
+.prices div{border-bottom:1px solid #ffffff30;padding:9px 0}
+.prices b{color:white;font-size:22px}
+main:has(#week) #support{padding-top:0;border:0}
+#support .box{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:30px}
+#support p{margin-bottom:0}
+#support a{grid-column:2;grid-row:1/4;background:none;padding:0;text-decoration:underline}
+}
+@media screen and (min-width:781px){
+.hero .wrap{padding-block:clamp(82px,8.8vw,140px)}
+.stories .post>div{padding-left:clamp(36px,6vw,95px)}
+}
+@media screen and (max-width:780px){
+main>section.wrap,.quick.wrap{width:88%}
+.hero .wrap{width:88%;padding:50px 0 65vw}
+.hero p{margin:20px 0 24px;line-height:1.55}
+.quick .tile{padding:19px 0;font-size:clamp(12px,3.55vw,16px);flex:0 1 auto;white-space:nowrap}
+.quick.wrap{justify-content:space-between}
+#week .split,#awards .split{gap:36px}
+#week .decision{border-top:1px solid var(--line);padding-top:36px}
+main:has(#week) section.wrap{padding-block:44px}
+#latest .row,#awards .row{display:block;margin-bottom:24px}
+#latest .row a,#awards .row a{display:inline-block;margin-top:10px;font-size:15px}
+.stories .post div{padding:24px 0 0}
+.stories .post p{margin:12px 0 16px}
+#action summary,#awards summary{font-size:16px;padding:17px 0}
+.joinband{gap:26px}
+#support .box{display:block}
+#support a{margin-top:20px}
+main:has(#week) .social{display:grid;gap:14px}
+.banner .wrap{padding-bottom:68vw}
+}
+@media screen and (max-width:780px){
+.hero .actions .icon{display:none}
+.hero .actions{gap:18px;font-size:14px}
+.hero .actions .btn{font-size:14px}
+.hero .wrap{padding-bottom:70vw}
+}
+@media screen and (max-width:365px){.hero .actions{align-items:start;flex-direction:column;gap:14px}}
+@media screen{
+.hero .ticket,.banner .ticket{bottom:clamp(22px,3vw,50px);z-index:1}
+.banner:has(.sky) .ticket{bottom:50%;transform:translateY(50%)}
+.banner:has(.sky) .ticket:hover{transform:translateY(47%)}
+.banner .ticket small,.hero .ticket small{color:var(--lime)}
+.banner .ticket em,.hero .ticket em{color:var(--ink)}
+}
+@media screen and (max-width:780px){
+.banner:has(.sky) .ticket,.banner:has(.sky) .ticket:hover{position:relative;right:auto;bottom:auto;transform:none;width:fit-content;margin:26px 0 8px;box-shadow:0 6px 18px #0002}
+.hero .ticket,.banner .ticket{bottom:18px}
+}
+@media screen and (min-width:781px){.banner .wrap .actions{max-width:55%}}
