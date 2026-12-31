@@ -1,23 +1,43 @@
 (() => {
 const one=s=>document.querySelector(s), many=s=>[...document.querySelectorAll(s)]
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-const date=today(), next=byDate(date).upcoming[0], ticket=one('.ticket')||document.createElement('a')
+const date=today(), next=byDate(date).upcoming[0]
 const until=d=>Math.round((Date.parse(d)-Date.parse(date))/86400000)
 const label=d=>until(d)===0?'Today':until(d)===1?'Tomorrow':until(d)+' days to go'
 if(next){
- const dt=new Date(next.date+'T12:00:00Z'), month=dt.toLocaleString('en-GB',{month:'short',timeZone:'UTC'})
- if(ticket){
- ticket.className='ticket'
- ticket.href='events.html#dates'
- ticket.setAttribute('aria-label','Next meeting, '+pretty(next.date)+', '+label(next.date)+'. View details')
- const header=one('.hero,.banner')
- if(header) (header.querySelector('.sky')?header.querySelector('.wrap'):header).append(ticket)
- 
- ticket.innerHTML='<b>'+dt.getUTCDate()+'<em>'+month+'</em></b><span><small>Next meeting</small>'+label(next.date)+'</span>'
- ticket.hidden=false
- }
+ const lane=document.createElement('div'), rail=document.createElement('div'), link=document.createElement('a')
+ lane.className='meeting-lane'
+ rail.className='meeting-rail'
+ link.className='meeting-chip'
+ link.href='events.html#dates'
+ const shortDate=new Date(next.date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})
+ link.setAttribute('aria-label','Next meeting, '+pretty(next.date)+', '+label(next.date)+'. View details')
+ link.innerHTML='<b>'+shortDate+'</b><span>Next meeting</span><strong>'+label(next.date)+'</strong>'
+ rail.append(link)
+ lane.append(rail)
+ one('header').after(lane)
  if(one('#remaining'))one('#remaining').textContent=label(next.date)+' · '+pretty(next.date)
-
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ let frame
+ function place(){
+  frame=0
+  const distance=Math.max(0,rail.clientWidth-link.offsetWidth)
+  const maxScroll=document.documentElement.scrollHeight-document.documentElement.clientHeight
+  const fraction=motion.matches||maxScroll<=0 ? 0.5 : Math.min(1,Math.max(0,window.scrollY/maxScroll))
+  const shift=Math.round(distance*fraction)
+  link.style.transform='translate3d('+shift+'px,0,0)'
+  rail.style.setProperty('--progress',shift+link.offsetWidth/2+'px')
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(place)}
+ addEventListener('scroll',schedule,{passive:true})
+ addEventListener('resize',schedule)
+ addEventListener('pageshow',schedule)
+ motion.addEventListener('change',schedule)
+ if('ResizeObserver' in window){
+  const observer=new ResizeObserver(schedule)
+  for(const item of [document.body,rail,link])observer.observe(item)
+ }
+ place()
 }
 const story=one('#latest')
 if(story){

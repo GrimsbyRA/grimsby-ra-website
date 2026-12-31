@@ -195,3 +195,43 @@ main:has(#week) .social{display:grid;gap:14px}
 .hero .ticket,.banner .ticket{bottom:18px}
 }
 @media screen and (min-width:781px){.banner .wrap .actions{max-width:55%}}
+
+/* Meeting progress follows the reader in a dedicated strip. */
+@media screen {
+html:has(.meeting-lane){scroll-padding-top:64px}
+.meeting-lane{position:sticky;top:0;z-index:7;background:#062a27;padding:7px 0;border-bottom:1px solid #ffffff10}
+.meeting-rail{position:relative;width:min(1180px,91%);margin:auto;display:flex;align-items:center}
+.meeting-rail:before{content:"";position:absolute;width:100%;height:2px;background:linear-gradient(to right,#bce851 var(--progress),#ffffff38 var(--progress));border-radius:5px}
+.meeting-chip{display:inline-flex;align-items:center;gap:12px;position:relative;padding:4px 14px 4px 4px;background:#113e37;color:white;text-decoration:none;border:1px solid #628079;border-radius:32px;font-size:14px;line-height:1.25;box-shadow:0 2px 8px #0002;max-width:100%}
+.meeting-chip b{padding:5px 10px;background:var(--lime);color:var(--ink);border-radius:24px;white-space:nowrap}
+.meeting-chip span{font-weight:500}
+.meeting-chip strong{color:var(--lime)}
+.meeting-chip:hover,.meeting-chip:focus-visible{color:white;border-color:var(--lime);outline-color:var(--lime)}
+header .menu{display:none}
+header #primary{display:flex}
+@media(max-width:1120px){
+ header .wrap{display:flex;flex-direction:column;gap:12px;padding:12px 0}
+ header #primary{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px;flex-wrap:wrap;border-top:1px solid #e0e7e4;padding-top:8px}
+ header #primary a{padding:9px 5px;font-size:14px;text-align:center;line-height:1.4}
+ header #primary .btn{padding:10px 14px}
+ header .brand img{width:42px;height:44px}
+ header .brand{font-size:14px}
+ header .brand strong{font-size:20px}
+}
+@media(max-width:780px){
+ header .wrap{width:94%;padding:10px 0;gap:9px}
+ header #primary{display:grid;grid-template-columns:1.12fr 1fr .9fr 1.24fr;gap:2px 0;padding-top:5px}
+ header #primary a,header #primary .btn{display:flex;align-items:center;justify-content:center;min-height:40px;justify-self:stretch;padding:7px 2px;width:100%;font-size:clamp(13px,3.55vw,15px);border-radius:7px}
+ header #primary a[aria-current]:not(.btn){background:#eaf4ec;color:#005b43;box-shadow:none}
+ .meeting-chip{font-size:12px;gap:8px;padding:4px 10px 4px 4px}
+ .meeting-chip b{padding:6px 8px}
+ .meeting-lane{padding:6px 0}
+}
+@media(max-width:359px){
+ header #primary{display:flex;justify-content:space-evenly;gap:2px 7px}
+ header #primary a,header #primary .btn{font-size:12.5px;width:auto;padding-inline:4px}
+}
+@media(max-width:290px){.meeting-chip span{display:none}}
+@media(prefers-reduced-motion:reduce){.meeting-rail:before{background:#ffffff38}}
+}
+@media print{.meeting-lane{display:none}}
