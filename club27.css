@@ -256,3 +256,30 @@ header #primary{display:flex}
   header .wrap{padding-block:5px}
  }
 }
+
+/* Homepage summaries and monthly write-ups */
+main:has(#week) #week,main:has(#week) #awards,main:has(#week) #weekly-quiz{padding-block:clamp(38px,4vw,60px)}
+#week .nextdate,#weekly-quiz .decision{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 36px;align-items:center}
+#week .nextdate>*:not(a),#weekly-quiz .decision>*:not(a){grid-column:1}
+#week .nextdate small,#weekly-quiz small,#week .nextdate p,#weekly-quiz p{margin:0}
+#week .nextdate>a,#weekly-quiz .decision>a{grid-area:1/2/4/3;align-self:center;margin:0;color:var(--green)}
+#weekly-quiz .decision{background:none;border:none;padding:0}
+#awards.highlights [data-awards]{margin-top:26px}
+#awards.highlights h3{font-size:21px}
+#awards.highlights [data-awards] p{margin:5px 0 0}
+#awards .writeups{margin-top:28px}
+.recognition{display:grid;grid-template-columns:40% 1fr;gap:8%;border-top:1px solid var(--line);align-items:start;padding:36px 0;overflow-wrap:anywhere}
+.recognition p{margin:0;align-self:center}
+.recognition strong{display:block;color:var(--ink);font-size:23px;margin-bottom:8px}
+.citation{white-space:pre-line}
+#previous summary{font-size:20px}
+@media(max-width:850px){
+ #awards.highlights [data-awards]{gap:0}
+ #awards.highlights [data-awards] article{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:14px 0}
+ #awards.highlights [data-awards] article+article{padding-top:14px}
+ #awards.highlights h3{font-size:17px}
+ #awards.highlights [data-awards] p{margin:0;font-size:15px;overflow-wrap:anywhere}
+ .recognition{grid-template-columns:1fr;gap:16px;padding:26px 0}
+ #week .nextdate,#weekly-quiz .decision{display:flex;align-items:flex-start;flex-direction:column;gap:12px}
+ #week .nextdate>a,#weekly-quiz .decision>a{align-self:flex-start;margin-top:6px}
+}
